@@ -1,0 +1,997 @@
+﻿javac : C:\Users\jkoma\OneDri
+ve\Documents\GNMS\New folder\
+GNMS\GNMS\GNMS\GNMS\src\gnms\
+Ceritificates.java:856: 
+error: package 
+com.toedter.calendar does 
+not exist
+At line:1 char:1
++ javac -d build/classes 
+(Get-ChildItem -Path src 
+-Recurse -Filter *.ja ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (C:\User  
+  s\jkoma\... does not exi   
+ st:String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+    private com.toedter.calen
+dar.JDateChooser date2;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:859: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JDateChooser iss;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:880: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates_search.java:505: 
+error: package rojerusan 
+does not exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\citizenm
+anage.java:7: error: package 
+com.toedter.calendar does 
+not exist
+import com.toedter.calendar.J
+DateChooser;
+                           ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\citizenm
+anage.java:27: error: cannot 
+find symbol
+    JDateChooser dateDOB = 
+new JDateChooser();
+    ^
+  symbol:   class 
+JDateChooser
+  location: class 
+citizenmanage
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\citizenm
+anage.java:965: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JDateChooser byd;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\citizenm
+anage.java:966: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JDateChooser cal;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\citizenm
+anage.java:999: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\citizenm
+anage_clerk.java:7: error: 
+package com.toedter.calendar 
+does not exist
+import com.toedter.calendar.J
+DateChooser;
+                           ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\citizenm
+anage_clerk.java:27: error: 
+cannot find symbol
+    JDateChooser dateDOB = 
+new JDateChooser();
+    ^
+  symbol:   class 
+JDateChooser
+  location: class 
+citizenmanage_clerk
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\citizenm
+anage_clerk.java:894: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JDateChooser byd;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\citizenm
+anage_clerk.java:895: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JDateChooser cal;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\citizenm
+anage_clerk.java:927: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\citizens
+earch.java:505: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\clerk.ja
+va:793: error: package 
+com.toedter.calendar does 
+not exist
+    private com.toedter.calen
+dar.JDateChooser byd;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\clerk.ja
+va:813: error: package 
+rojerusan does not exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\communit
+y.java:967: error: package 
+com.toedter.calendar does 
+not exist
+    private com.toedter.calen
+dar.JDateChooser act;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\communit
+y.java:970: error: package 
+com.toedter.calendar does 
+not exist
+    private com.toedter.calen
+dar.JDateChooser byd;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\communit
+y.java:1002: error: package 
+rojerusan does not exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\communit
+ysearch.java:525: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\communit
+y_clerk.java:903: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JDateChooser act;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\communit
+y_clerk.java:906: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JDateChooser byd;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\communit
+y_clerk.java:937: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Disaster
+.java:949: error: package 
+com.toedter.calendar does 
+not exist
+    private com.toedter.calen
+dar.JDateChooser byd;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Disaster
+.java:975: error: package 
+com.toedter.calendar does 
+not exist
+    private com.toedter.calen
+dar.JDateChooser occ;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Disaster
+.java:979: error: package 
+rojerusan does not exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Disaster
+_clerk.java:879: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JDateChooser byd;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Disaster
+_clerk.java:904: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JDateChooser occ;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Disaster
+_clerk.java:908: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Disaster
+_Search.java:518: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\familyma
+nage.java:750: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\familyma
+nage_clerk.java:684: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\familyse
+arch.java:502: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\GN.java:
+846: error: package 
+com.toedter.calendar does 
+not exist
+    private com.toedter.calen
+dar.JDateChooser byd;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\GN.java:
+869: error: package 
+rojerusan does not exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Home_Pag
+e_Admin.java:748: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JCalendar jCalendar1;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Home_Pag
+e_Clerk.java:941: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro 
+STable;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Home_Pag
+e_Clerk.java:942: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JCalendar jCalendar1;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Home_Pag
+e_Clerk.java:979: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro 
+stable;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Home_Pag
+e_GN.java:1398: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro 
+STable;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Home_Pag
+e_GN.java:1457: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Law_mana
+ge.java:845: error: package 
+com.toedter.calendar does 
+not exist
+    private com.toedter.calen
+dar.JDateChooser dat;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Law_mana
+ge.java:868: error: package 
+rojerusan does not exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Law_mana
+ge_clerk.java:783: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JDateChooser dat;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Law_mana
+ge_clerk.java:805: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Law_mana
+ge_search.java:493: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\proprety
+_management.java:915: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JDateChooser reg;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\proprety
+_management.java:917: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\proprety
+_management_clerk.java:849: 
+error: package 
+com.toedter.calendar does 
+not exist
+    private com.toedter.calen
+dar.JDateChooser reg;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\proprety
+_management_clerk.java:851: 
+error: package rojerusan 
+does not exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\proprety
+_search.java:505: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\search.j
+ava:629: error: package 
+rojeru_san.complementos does 
+not exist
+    private rojeru_san.comple
+mentos.RSTableMetro table;
+                             
+      ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\user.jav
+a:713: error: package 
+rojerusan does not exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\voter.ja
+va:697: error: package 
+com.toedter.calendar does 
+not exist
+    private com.toedter.calen
+dar.JDateChooser r;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\voter.ja
+va:699: error: package 
+rojerusan does not exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\voter_cl
+erk.java:569: error: package 
+com.toedter.calendar does 
+not exist
+    private com.toedter.calen
+dar.JDateChooser r;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\voter_cl
+erk.java:571: error: package 
+rojerusan does not exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\voter_se
+arch.java:476: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Walfare.
+java:831: error: package 
+com.toedter.calendar does 
+not exist
+    private com.toedter.calen
+dar.JDateChooser dat;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Walfare.
+java:852: error: package 
+rojerusan does not exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Walfare_
+clerk.java:771: error: 
+package com.toedter.calendar 
+does not exist
+    private com.toedter.calen
+dar.JDateChooser dat;
+                             
+   ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Walfare_
+clerk.java:791: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Walfare_
+search.java:514: error: 
+package rojerusan does not 
+exist
+    private 
+rojerusan.RSTableMetro table;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\welcome.
+java:255: error: package 
+necesario does not exist
+    private necesario.RSMater
+ialButtonCircle 
+rSMaterialButtonCircle1;
+                     ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:325: error: 
+package com.toedter.calendar 
+does not exist
+        iss = new com.toedter
+.calendar.JDateChooser();
+                             
+         ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:329: error: 
+package com.toedter.calendar 
+does not exist
+        date2 = new com.toedt
+er.calendar.JDateChooser();
+                             
+           ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:336: error: 
+package rojerusan does not 
+exist
+        table = new 
+rojerusan.RSTableMetro();
+                             
+^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:347: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        
+jPanel2.setLayout(new org.net
+beans.lib.awtextra.AbsoluteLa
+yout());
+                             
+                          ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:384: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(jPanel1, 
+new org.netbeans.lib.awtextra
+.AbsoluteConstraints(0, 0, 
+90, 40));
+                             
+                             
+^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:387: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(cit, new 
+org.netbeans.lib.awtextra.Abs
+oluteConstraints(70, 110, 
+240, 30));
+                             
+                         ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:395: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(add, new 
+org.netbeans.lib.awtextra.Abs
+oluteConstraints(60, 450, 
+-1, -1));
+                             
+                         ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:403: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(update, 
+new org.netbeans.lib.awtextra
+.AbsoluteConstraints(150, 
+450, -1, -1));
+                             
+                            ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:411: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(delete, 
+new org.netbeans.lib.awtextra
+.AbsoluteConstraints(240, 
+450, -1, -1));
+                             
+                            ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:419: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(clear, 
+new org.netbeans.lib.awtextra
+.AbsoluteConstraints(150, 
+490, -1, -1));
+                             
+                           ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:423: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(jLabel7, 
+new org.netbeans.lib.awtextra
+.AbsoluteConstraints(70, 90, 
+100, 20));
+                             
+                             
+^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:426: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(pur, new 
+org.netbeans.lib.awtextra.Abs
+oluteConstraints(70, 260, 
+240, 30));
+                             
+                         ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:430: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        
+jPanel2.add(jLabel14, new org
+.netbeans.lib.awtextra.Absolu
+teConstraints(70, 140, 90, 
+20));
+                             
+                             
+ ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:434: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        
+jPanel2.add(jLabel16, new org
+.netbeans.lib.awtextra.Absolu
+teConstraints(70, 190, 60, 
+20));
+                             
+                             
+ ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:438: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        
+jPanel2.add(jLabel18, new org
+.netbeans.lib.awtextra.Absolu
+teConstraints(70, 240, 90, 
+20));
+                             
+                             
+ ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:449: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(type, 
+new org.netbeans.lib.awtextra
+.AbsoluteConstraints(70, 
+160, 240, 30));
+                             
+                          ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:453: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(iss, new 
+org.netbeans.lib.awtextra.Abs
+oluteConstraints(70, 210, 
+240, 30));
+                             
+                         ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:461: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(num, new 
+org.netbeans.lib.awtextra.Abs
+oluteConstraints(70, 310, 
+240, 30));
+                             
+                         ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:465: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        
+jPanel2.add(jLabel19, new org
+.netbeans.lib.awtextra.Absolu
+teConstraints(70, 290, 120, 
+20));
+                             
+                             
+ ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:469: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        
+jPanel2.add(jLabel20, new org
+.netbeans.lib.awtextra.Absolu
+teConstraints(70, 340, 90, 
+20));
+                             
+                             
+ ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:472: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(date2, 
+new org.netbeans.lib.awtextra
+.AbsoluteConstraints(70, 
+360, 240, 30));
+                             
+                           ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:483: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(sta, new 
+org.netbeans.lib.awtextra.Abs
+oluteConstraints(70, 410, 
+240, 30));
+                             
+                         ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:487: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        
+jPanel2.add(jLabel21, new org
+.netbeans.lib.awtextra.Absolu
+teConstraints(70, 390, 60, 
+20));
+                             
+                             
+ ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:490: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(id, new o
+rg.netbeans.lib.awtextra.Abso
+luteConstraints(70, 60, 240, 
+30));
+                             
+                        ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates.java:494: error: 
+package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(jLabel8, 
+new org.netbeans.lib.awtextra
+.AbsoluteConstraints(70, 40, 
+100, 20));
+                             
+                             
+^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates_search.java:98: error: 
+package rojerusan does not 
+exist
+        table = new 
+rojerusan.RSTableMetro();
+                             
+^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates_search.java:105: 
+error: package 
+org.netbeans.lib.awtextra 
+does not exist
+        
+jPanel2.setLayout(new org.net
+beans.lib.awtextra.AbsoluteLa
+yout());
+                             
+                          ^
+C:\Users\jkoma\OneDrive\Docum
+ents\GNMS\New folder\GNMS\GNM
+S\GNMS\GNMS\src\gnms\Ceritifi
+cates_search.java:142: 
+error: package 
+org.netbeans.lib.awtextra 
+does not exist
+        jPanel2.add(jPanel1, 
+new org.netbeans.lib.awtextra
+.AbsoluteConstraints(0, 0, 
+90, 40));
+                             
+                             
+^

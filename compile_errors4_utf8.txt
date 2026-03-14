@@ -1,0 +1,21 @@
+﻿javac : Note: Some input 
+files use or override a 
+deprecated API.
+At line:1 char:1
++ javac -d build/classes -cp 
+"lib/*;build/classes" 
+(Get-ChildItem -Path ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (Note: S  
+  ome inpu...deprecated AP   
+ I.:String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+Note: Recompile with 
+-Xlint:deprecation for 
+details.

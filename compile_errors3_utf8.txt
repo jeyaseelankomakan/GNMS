@@ -1,0 +1,73 @@
+﻿javac : src\gnms\Ceritificate
+s.java:72: error: cannot 
+find symbol
+At line:1 char:1
++ javac -d build/classes -cp 
+"lib/*" 
+src\gnms\Ceritificates.java 
+> comp ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (src\gnm  
+  s\Ceriti...not find symb   
+ ol:String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+        try (Connection con 
+= DB.getConnection()) {
+                             
+ ^
+  symbol:   variable DB
+  location: class 
+Ceritificates
+src\gnms\Ceritificates.java:1
+13: error: cannot find symbol
+        try (Connection con 
+= DB.getConnection()) {
+                             
+ ^
+  symbol:   variable DB
+  location: class 
+Ceritificates
+src\gnms\Ceritificates.java:1
+67: error: cannot find symbol
+        try (Connection con 
+= DB.getConnection()) {
+                             
+ ^
+  symbol:   variable DB
+  location: class 
+Ceritificates
+src\gnms\Ceritificates.java:2
+11: error: cannot find symbol
+        try (Connection con 
+= DB.getConnection()) {
+                             
+ ^
+  symbol:   variable DB
+  location: class 
+Ceritificates
+src\gnms\Ceritificates.java:6
+15: error: cannot find symbol
+        certi_select ho = 
+new certi_select();
+        ^
+  symbol:   class 
+certi_select
+  location: class 
+Ceritificates
+src\gnms\Ceritificates.java:6
+15: error: cannot find symbol
+        certi_select ho = 
+new certi_select();
+                             
+ ^
+  symbol:   class 
+certi_select
+  location: class 
+Ceritificates
+6 errors

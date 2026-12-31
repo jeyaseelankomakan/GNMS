@@ -17,7 +17,9 @@ public class citizen_management extends javax.swing.JFrame {
 
     /** Creates new form login */
     public citizen_management() {
+        Session.require(Session.Role.GN_OFFICER, Session.Role.CLERK);
         initComponents();
+        UITheme.applyTo(this);
     }
 
     /** This method is called from within the constructor to
@@ -57,7 +59,7 @@ public class citizen_management extends javax.swing.JFrame {
 
         jLabel2.setFont(new java.awt.Font("Serif", 1, 48)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Indivual");
+        jLabel2.setText("Individual");
         jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel2MouseClicked(evt);
@@ -163,35 +165,35 @@ public class citizen_management extends javax.swing.JFrame {
 
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
         // TODO add your handling code here:
-        citizen_select cit=new citizen_select();
+        javax.swing.JFrame cit = Session.isClerk() ? new citizenmanage() : new citizen_select();
         cit.setVisible(true);
         dispose();
     }//GEN-LAST:event_jLabel1MouseClicked
 
     private void jLabel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel2MouseClicked
         // TODO add your handling code here:
-        citizen_select cit=new citizen_select();
+        javax.swing.JFrame cit = Session.isClerk() ? new citizenmanage() : new citizen_select();
         cit.setVisible(true);
         dispose();
     }//GEN-LAST:event_jLabel2MouseClicked
 
     private void jLabel8MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel8MouseClicked
         // TODO add your handling code here:
-        family_select fam=new family_select();
+        javax.swing.JFrame fam = Session.isClerk() ? new familymanage() : new family_select();
         fam.setVisible(true);
         dispose();
     }//GEN-LAST:event_jLabel8MouseClicked
 
     private void jLabel9MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel9MouseClicked
         // TODO add your handling code here:
-        family_select fam=new family_select();
+        javax.swing.JFrame fam = Session.isClerk() ? new familymanage() : new family_select();
         fam.setVisible(true);
         dispose();
     }//GEN-LAST:event_jLabel9MouseClicked
 
     private void jLabel3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel3MouseClicked
         // TODO add your handling code here:
-        Home_Page_GN home=new Home_Page_GN();
+        javax.swing.JFrame home = Session.isClerk() ? new Home_Page_Clerk() : new Home_Page_GN();
         home.setVisible(true);
         dispose();
     }//GEN-LAST:event_jLabel3MouseClicked
@@ -236,40 +238,6 @@ public class citizen_management extends javax.swing.JFrame {
         jLabel1.setForeground(Color.white);
     }//GEN-LAST:event_jLabel3MouseExited
  
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(citizen_management.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(citizen_management.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(citizen_management.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(citizen_management.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-        new citizen_management().setVisible(true);
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new citizen_management().setVisible(true);
-            }
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;

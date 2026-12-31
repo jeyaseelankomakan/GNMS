@@ -331,11 +331,11 @@
               <Properties>
                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                   <Table columnCount="8" rowCount="4">
-                    <Column editable="true" title="IncientID" type="java.lang.Object"/>
-                    <Column editable="true" title="IncientType" type="java.lang.Object"/>
-                    <Column editable="true" title="IncientDate" type="java.lang.Object"/>
+                    <Column editable="true" title="IncidentID" type="java.lang.Object"/>
+                    <Column editable="true" title="IncidentType" type="java.lang.Object"/>
+                    <Column editable="true" title="IncidentDate" type="java.lang.Object"/>
                     <Column editable="true" title="Location" type="java.lang.Object"/>
-                    <Column editable="true" title="Discription" type="java.lang.Object"/>
+                    <Column editable="true" title="Description" type="java.lang.Object"/>
                     <Column editable="true" title="Complaintant ID" type="java.lang.Object"/>
                     <Column editable="true" title="Accused ID" type="java.lang.Object"/>
                     <Column editable="true" title="status" type="java.lang.Object"/>

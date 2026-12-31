@@ -6,10 +6,8 @@
 
 package gnms;
 
+import java.sql.SQLException;
 import java.awt.Color;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import javax.swing.JOptionPane;
 
 
@@ -22,6 +20,27 @@ public class login extends javax.swing.JFrame {
     /** Creates new form login */
     public login() {
         initComponents();
+        UITheme.applyTo(this);
+        UITheme.stylePrimaryButton(jButton1);
+        user.addActionListener(event -> jButton1.doClick());
+        pass.addActionListener(event -> jButton1.doClick());
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowOpened(java.awt.event.WindowEvent event) {
+                offerFirstAdmin();
+            }
+        });
+    }
+
+    /** A new database has no users, so let the installer create the first administrator. */
+    private void offerFirstAdmin() {
+        try {
+            if (!Accounts.hasUsers()) {
+                FirstAdminDialog.open(this);
+            }
+        } catch (SQLException e) {
+            DbErrors.show(this, e);
+        }
     }
 
     /** This method is called from within the constructor to
@@ -191,49 +210,32 @@ public class login extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-        String Username = user.getText();
-        String Password = pass.getText();
-        String Role = (String) urole.getSelectedItem();
-        
-        try(Connection con = DB.getConnection()) {
-            String sql = "SELECT * FROM users WHERE username=? AND password=? AND role=?";
-            PreparedStatement pst = con.prepareStatement("SELECT * FROM users WHERE username=? AND password=? AND role=?");
-            pst.setString(1, Username);
-            pst.setString(2, Password);
-            pst.setString(3, Role);
-            
-            ResultSet rs = pst.executeQuery();
-            if (rs.next()) {
-                JOptionPane.showMessageDialog(this, "Login successful! Role:"+ Role);
-                if(Role.equals("Admin")){
-                    JOptionPane.showMessageDialog(this, "Opening Admin Panel...");
-                    new Home_Page_Admin().setVisible(true);
-              
-                }
-                else if(Role.equals("GN_Officer")){
-                    JOptionPane.showMessageDialog(this,"Opening Grama Niladhari Home Page...");
-                    new Home_Page_GN().setVisible(true);
-                }
-                else if(Role.equals("Clerk")){
-                    JOptionPane.showMessageDialog(this, "Opening Clark Page...");
-                    new Home_Page_Clerk().setVisible(true);
-                }
-                else{
-                    JOptionPane.showMessageDialog(this, "Select Your Role");
-                }
-            dispose();    
-            }
-            else{
-                JOptionPane.showMessageDialog(this,"Invalid Username , Password , or Role!");
-            }
-            
+        String username = user.getText().trim();
+        String password = new String(pass.getPassword());
+        if (username.isEmpty() || password.isEmpty() || urole.getSelectedIndex() <= 0) {
+            JOptionPane.showMessageDialog(this, "Please fill in all fields and select a role.",
+                    "Missing Fields", JOptionPane.WARNING_MESSAGE);
+            return;
         }
-        catch(Exception e){
-            System.out.println(e.getMessage());
-        
+        Session.Role role = Session.Role.parse((String) urole.getSelectedItem());
+        try {
+            if (!Accounts.signIn(username, password, role)) {
+                pass.setText("");
+                JOptionPane.showMessageDialog(this, "Invalid Username, Password, or Role!",
+                        "Login Failed", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (SQLException e) {
+            DbErrors.show(this, e);
+            return;
         }
-     
+        javax.swing.JFrame home = switch (role) {
+            case ADMIN -> new Home_Page_Admin();
+            case GN_OFFICER -> new Home_Page_GN();
+            case CLERK -> new Home_Page_Clerk();
+        };
+        home.setVisible(true);
+        dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void uroleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_uroleActionPerformed
@@ -241,19 +243,20 @@ public class login extends javax.swing.JFrame {
     }//GEN-LAST:event_uroleActionPerformed
 
     private void showMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_showMouseClicked
-        // TODO add your handling code here:
+        // Toggle password visibility on click
+        if (pass.getEchoChar() == 0) {
+            pass.setEchoChar('\u2022'); // bullet •
+        } else {
+            pass.setEchoChar((char) 0);
+        }
     }//GEN-LAST:event_showMouseClicked
 
     private void showMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_showMouseEntered
-        // TODO add your handling code here:
-        pass.setEchoChar((char) 0);
-            
-        
+        // no-op: visibility controlled by click toggle
     }//GEN-LAST:event_showMouseEntered
 
     private void showMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_showMouseExited
-        // TODO add your handling code here:
-        pass.setEchoChar('•');
+        // no-op: visibility controlled by click toggle
     }//GEN-LAST:event_showMouseExited
 
     private void jLabel13MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel13MouseClicked
@@ -286,40 +289,6 @@ public class login extends javax.swing.JFrame {
         jLabel12.setForeground(Color.black);
     }//GEN-LAST:event_jLabel12MouseExited
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(login.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(login.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(login.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(login.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-        new login().setVisible(true);
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new login().setVisible(true);
-            }
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;

@@ -1,0 +1,7 @@
+# Copy this file to config.properties and fill it in. config.properties is not stored in git.
+# Create a separate MySQL user for the application instead of root:
+#   CREATE USER 'gnms_app'@'localhost' IDENTIFIED BY 'choose-a-strong-password';
+#   GRANT SELECT, INSERT, UPDATE, DELETE ON GNMS.* TO 'gnms_app'@'localhost';
+db.url=jdbc:mysql://localhost:3306/GNMS
+db.user=gnms_app
+db.password=

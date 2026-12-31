@@ -348,7 +348,7 @@
                     <Column editable="true" title="Descri" type="java.lang.Object"/>
                     <Column editable="true" title="Outcome" type="java.lang.Object"/>
                     <Column editable="true" title="Status" type="java.lang.Object"/>
-                    <Column editable="true" title="Create By" type="java.lang.Object"/>
+                    <Column editable="true" title="Created By" type="java.lang.Object"/>
                     <Column editable="true" title="Create Date" type="java.lang.Object"/>
                   </Table>
                 </Property>

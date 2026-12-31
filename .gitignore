@@ -1,0 +1,13 @@
+# Build output
+/build/
+/dist/
+*.class
+compile_errors*.txt
+
+# Local settings
+/config.properties
+/nbproject/private/
+
+# Downloaded archives (the jars used are in lib/)
+/*.zip
+/RSTableMetro.jar

@@ -5,261 +5,27 @@
 package gnms;
 
 import java.awt.Color;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableModel;
 
 /**
  *
  * @author sagil
  */
 public class voter extends javax.swing.JFrame {
-    String citizennic,elect,status;
-    int voterid;
-    Date regdate;
-    DefaultTableModel model;
 
-    /**
-     * Creates new form Dashboard
-     */
+    private final CrudForm form;
+
     public voter() {
+        Session.require(Session.Role.GN_OFFICER, Session.Role.CLERK);
         initComponents();
-        setuserToTable();
-    }
-    
-    public void setuserToTable(){
-            try (Connection con = DB.getConnection()){
-                String sql="select * from voter";
-                PreparedStatement pst = con.prepareStatement(sql);
-                ResultSet rs= pst.executeQuery();
-                
-                model=(DefaultTableModel) table.getModel();
-                model.setRowCount(0);
-                
-                while(rs.next()){
-                    int Vode=rs.getInt("voter_id");
-                    String nic=rs.getString("citizen_nic");
-                    String dis=rs.getString("electoral_district");
-                    java.sql.Date Reg = rs.getDate("registration_date");
-                    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-DD");
-                    String Status=rs.getString("status");
-                    
-                    Object[] obj={Vode,nic,dis,Reg,Status};
-                    model.addRow(obj);
-                
-                
-                
-                }
-                
-            } catch (Exception e) {
-                e.printStackTrace();
-                 JOptionPane.showMessageDialog(null, e.getMessage());
-            }
-            
-    
-    
-    
-    }
-    
-    public boolean adduser(){
-        boolean isadded=false;
-        voterid=Integer.parseInt(v.getText());
-        citizennic=c.getText();
-        elect=e.getText();
-        regdate=r.getDate();
-        status=(String) s.getSelectedItem();
-        
-        try (Connection con = DB.getConnection()){
-            String sql="INSERT INTO voter(voter_id,citizen_nic,electoral_district,registration_date,status) VALUES(?,?,?,?,?)";
-            PreparedStatement pst = con.prepareStatement(sql);
-            pst.setInt(1, voterid);
-            pst.setString(2, citizennic);
-            pst.setString(3, elect);
-            java.util.Date utilDate = r.getDate(); 
-                if (utilDate != null) {
-                    java.sql.Date sqlDate = new java.sql.Date(utilDate.getTime()); 
-                    pst.setDate(4, sqlDate); 
-                }else {
-                pst.setNull(4, java.sql.Types.DATE); 
-                }                
-            String status = (String) s.getSelectedItem();
-            pst.setString(5, status);
-
-                
-            int row=pst.executeUpdate();
-            if(row>0){
-                isadded=true;
-                    
-            }
-            
-            
-            
-            
-            
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return isadded;
-    
-    }
-    public boolean upuser(){
-        boolean isupdated=false;
-        voterid=Integer.parseInt(v.getText());
-        citizennic=c.getText();
-        elect=e.getText();
-        regdate=r.getDate();
-        status=(String) s.getSelectedItem();
-        
-        try(Connection con = DB.getConnection()) {
-            String sql="UPDATE voter SET citizen_nic=?,electoral_district=?,registration_date=?,status=? WHERE voter_id=?";
-            PreparedStatement pst=con.prepareStatement(sql);
-           
-            pst.setString(1, citizennic);
-            pst.setString(2, elect);
-            java.util.Date utilDate = r.getDate(); 
-                if (utilDate != null) {
-                    java.sql.Date sqlDate = new java.sql.Date(utilDate.getTime()); 
-                    pst.setDate(3, sqlDate); 
-                }else {
-                pst.setNull(3, java.sql.Types.DATE); 
-                }                
-            String status = (String) s.getSelectedItem();
-            pst.setString(4, status);
-            pst.setInt(5, voterid);
-
-            
-            int row=pst.executeUpdate();
-            if(row>0){
-                isupdated=true;
-            
-            
-            }
-            else{
-                isupdated=false;
-                
-                
-               
-            }
-            
-            
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        
-    
-    return isupdated;
-    
-    }
-    
-    public boolean dele(){
-        boolean isdeleted=false;
-        voterid=Integer.parseInt(v.getText());
-        
-        try(Connection con = DB.getConnection()) {
-            String sql="DELETE FROM voter WHERE voter_id = ?";
-            PreparedStatement pst=con.prepareStatement(sql);
-            pst.setInt(1, voterid);
-            
-            int row=pst.executeUpdate();
-            if(row>0){
-                isdeleted=true;
-            }else{
-                isdeleted=false;
-            }
-            
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return isdeleted;
-        
-        
-    }
-  
-
-public class VoterValidation {
-
-    public static boolean validateVoter(
-            String voterIdText,
-            String citizenNIC,
-            String electoralDistrict,
-            Date registrationDate,
-            String status
-    ) {
-        
-        if (voterIdText == null || voterIdText.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Voter ID cannot be empty.");
-            return false;
-        }
-        try {
-            int voterId = Integer.parseInt(voterIdText.trim());
-            if (voterId <= 0) {
-                JOptionPane.showMessageDialog(null, "Voter ID must be greater than 0.");
-                return false;
-            }
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "Voter ID must be a valid number.");
-            return false;
-        }
-
-        
-        if (citizenNIC == null || citizenNIC.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Citizen NIC cannot be empty.");
-            return false;
-        }
-        // NIC: 9 digits optionally followed by V/v/X/x
-        if (!citizenNIC.matches("^\\d{9,12}[VvXx]?$")) {
-            JOptionPane.showMessageDialog(null, "Citizen NIC must contain 9 digits followed optionally by V, v, X, or x.");
-            return false;
-        }
-
-        
-        if (electoralDistrict == null || electoralDistrict.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Electoral District cannot be empty.");
-            return false;
-        }
-        if (!electoralDistrict.matches("[A-Za-z ]+")) {
-            JOptionPane.showMessageDialog(null, "Electoral District can only contain letters and spaces.");
-            return false;
-        }
-
-        
-        if (registrationDate == null) {
-            JOptionPane.showMessageDialog(null, "Registration Date must be selected.");
-            return false;
-        }
-
-        
-        if (status == null || status.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Status must be selected.");
-            return false;
-        }
-        if (!status.matches("Active|Inactive|Deceased|Transferred")) {
-            JOptionPane.showMessageDialog(null, "Status must be one of: Active, Inactive, Deceased, Transferred.");
-            return false;
-        }
-
-        
-        return true;
-    }
-}
-
-    
-    public void cleartable(){
-        DefaultTableModel model=(DefaultTableModel) table.getModel();
-        model.setRowCount(0);
-    
+        form = new CrudForm(this, table, Entity.VOTERS,
+                Field.key("voter_id", v),
+                Field.text("citizen_nic", c, Validator::nic),
+                Field.text("electoral_district", e, Validator::name),
+                Field.date("registration_date", r, date -> null),
+                Field.choice("status", s));
+        form.start(add, update, delete, clear);
     }
 
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -344,11 +110,11 @@ public class VoterValidation {
         jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 110, 110, 20));
 
         jLabel9.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel9.setText("electoral_district");
+        jLabel9.setText("Electoral District");
         jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 170, 150, 20));
 
         jLabel10.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel10.setText("registration_date");
+        jLabel10.setText("Registration Date");
         jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 230, 140, 20));
 
         e.setPreferredSize(new java.awt.Dimension(64, 26));
@@ -431,7 +197,7 @@ public class VoterValidation {
         jScrollPane1.setViewportView(table);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Voter Manage");
+        jLabel2.setText("Voter Management");
 
         jPanel3.setBackground(new java.awt.Color(120, 0, 0));
 
@@ -521,106 +287,29 @@ public class VoterValidation {
 
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
         // TODO add your handling code here:
-        voter_select home=new voter_select();
+        javax.swing.JFrame home = Session.isClerk() ? new Home_Page_Clerk() : new voter_select();
         home.setVisible(true);
         dispose();
     }//GEN-LAST:event_jLabel1MouseClicked
 
     private void tableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableMouseClicked
-        // TODO add your handling code here:
-        int rowNO=table.getSelectedRow();
-        TableModel model=table.getModel();
-        
-        v.setText(model.getValueAt(rowNO, 0).toString());
-        c.setText(model.getValueAt(rowNO, 1).toString());
-        e.setText(model.getValueAt(rowNO, 2).toString());
-        java.util.Date date = (java.util.Date) model.getValueAt(rowNO, 3); 
-        r.setDate(date);
-        String Role = model.getValueAt(rowNO, 4).toString().trim();
-        s.setSelectedItem(Role);
-
-        
-        
+        form.rowClicked();
     }//GEN-LAST:event_tableMouseClicked
 
     private void addActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addActionPerformed
-        // TODO add your handling code here:
-                                                
-     boolean valid = VoterValidation.validateVoter(
-        v.getText(),                     
-        c.getText(),                     
-        e.getText(),                     
-        r.getDate(),                     
-        (String) s.getSelectedItem()     
-    );
-
-    if (valid) {
-        JOptionPane.showMessageDialog(this, "✅ User record validated successfully!");
-        
-    
-
-
-        if(adduser()==true){
-            JOptionPane.showMessageDialog(this, "The User Added Successfully");
-            cleartable();
-            setuserToTable();
-            
-             
-        
-        
-        }
-        else{
-            JOptionPane.showMessageDialog(this, "The User Addition Failed");
-        }
-    }
+        form.add();
     }//GEN-LAST:event_addActionPerformed
 
     private void updateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateActionPerformed
-        // TODO add your handling code here
-        boolean valid = VoterValidation.validateVoter(
-        v.getText(),                     
-        c.getText(),                     
-        e.getText(),                     
-        r.getDate(),                     
-        (String) s.getSelectedItem()     
-    );
-
-    if (valid) {
-        JOptionPane.showMessageDialog(this, "✅ User record validated successfully!");
-        
-        if(upuser()==true){
-            JOptionPane.showMessageDialog(this, "Updation Successfully");
-            cleartable();
-            setuserToTable();
-        }
-        else{
-            JOptionPane.showMessageDialog(this, "Updation Failed");
-        }
+        form.update();
     }//GEN-LAST:event_updateActionPerformed
-    }
+
     private void deleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteActionPerformed
-    
-    int confirm = JOptionPane.showConfirmDialog(this, "Are You sure You Want To Delete This Record?");
-    if (confirm != JOptionPane.YES_OPTION) return;
-
-    if (dele()) {
-        JOptionPane.showMessageDialog(this, "The User Deleted Successfully");
-        cleartable();
-        setuserToTable();
-    } else {
-        JOptionPane.showMessageDialog(this, "Deletion Failed");
-    }
-
+        form.delete();
     }//GEN-LAST:event_deleteActionPerformed
 
     private void clearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearActionPerformed
-        // TODO add your handling code here:
-        v.setText("");
-        c.setText("");
-        e.setText("");
-        r.setDate(null);        
-        s.setSelectedItem("<-Select->");
-       
+        form.clear();
     }//GEN-LAST:event_clearActionPerformed
 
     private void jLabel8MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel8MouseClicked
@@ -663,16 +352,6 @@ public class VoterValidation {
         jLabel1.setForeground(Color.white);
     }//GEN-LAST:event_jLabel1MouseExited
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new voter().setVisible(true);            }
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton add;

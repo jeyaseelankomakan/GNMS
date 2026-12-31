@@ -14,9 +14,11 @@ public class GNMS {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
-        welcome log=new welcome();
-        log.show();
+        // Apply global UI theme before any window opens
+        UITheme.applyGlobal();
+        java.awt.EventQueue.invokeLater(() -> {
+            new welcome().setVisible(true);
+        });
     }
     
 }

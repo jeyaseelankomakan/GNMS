@@ -5,255 +5,39 @@
 package gnms;
 
 import java.awt.Color;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableModel;
 
 /**
  *
  * @author sagil
  */
 public class user extends javax.swing.JFrame {
-    String username,password,fullname,email,role;
-    int userid;
-    DefaultTableModel model;
 
-    /**
-     * Creates new form Dashboard
-     */
+    private final CrudForm form;
+
     public user() {
+        Session.require(Session.Role.ADMIN);
         initComponents();
-        setuserToTable();
-    }
-    
-    public void setuserToTable(){
-            try (Connection con = DB.getConnection()){
-                String sql="select * from users";
-                PreparedStatement pst = con.prepareStatement(sql);
-                ResultSet rs= pst.executeQuery();
-                
-                model=(DefaultTableModel) table.getModel();
-                model.setRowCount(0);
-                
-                while(rs.next()){
-                    int userid=rs.getInt("user_id");
-                    String username=rs.getString("username");
-                    String password=rs.getString("password");
-                    String fullname=rs.getString("fullname");
-                    String email=rs.getString("email");
-                    String role=rs.getString("role");
-                    
-                    Object[] obj={userid,username,password,fullname,email,role};
-                    model.addRow(obj);
-                
-                
-                
-                }
-                
-            } catch (Exception e) {
-                e.printStackTrace();
-                 JOptionPane.showMessageDialog(null, e.getMessage());
-            }
-            
-    
-    
-    
-    }
-    
-    public boolean adduser(){
-        boolean isadded=false;
-        userid=Integer.parseInt(id.getText());
-        username=user.getText();
-        password=pass.getText();
-        fullname=name.getText();
-        email=mail.getText();
-        role=(String) urole.getSelectedItem();
-        
-        try (Connection con = DB.getConnection()){
-            String sql="INSERT INTO users(user_id,username,password,fullname,email,role) VALUES(?,?,?,?,?,?)";
-            PreparedStatement pst = con.prepareStatement(sql);
-            pst.setInt(1, userid);
-            pst.setString(2, username);
-            pst.setString(3, password);
-            pst.setString(4, fullname);
-            pst.setString(5, email);
-                
-            String role = (String) urole.getSelectedItem();
-            pst.setString(6, role);
-
-                
-            int row=pst.executeUpdate();
-            if(row>0){
-                isadded=true;
-                    
-            }
-            
-            
-            
-            
-            
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return isadded;
-    
-    }
-    public boolean upuser(){
-        boolean isupdated=false;
-        userid=Integer.parseInt(id.getText());
-        username=user.getText();
-        password=pass.getText();
-        fullname=name.getText();
-        email=mail.getText();
-        role=(String) urole.getSelectedItem();
-        
-        try(Connection con = DB.getConnection()) {
-            String sql="UPDATE users SET username=?, password=?, fullname=?, Email=?, role=? WHERE user_id=?";
-            PreparedStatement pst=con.prepareStatement(sql);
-            pst.setString(1, username);
-            pst.setString(2, password);
-            pst.setString(3, fullname);
-            pst.setString(4, email);
-            String role = (String) urole.getSelectedItem();
-            pst.setString(5, role);
-            pst.setInt(6, userid);
-            
-            int row=pst.executeUpdate();
-            if(row>0){
-                isupdated=true;
-            
-            
-            }
-            else{
-                isupdated=false;
-                
-                
-               
-            }
-            
-            
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        
-    
-    return isupdated;
-    
-    }
-    
-    public boolean dele(){
-        boolean isdeleted=false;
-        userid=Integer.parseInt(id.getText());
-        
-        try(Connection con = DB.getConnection()) {
-            String sql="DELETE FROM users WHERE user_id = ?";
-            PreparedStatement pst=con.prepareStatement(sql);
-            pst.setInt(1, userid);
-            
-            int row=pst.executeUpdate();
-            if(row>0){
-                isdeleted=true;
-            }else{
-                isdeleted=false;
-            }
-            
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return isdeleted;
-        
-        
-    }
-  
-
-public class UserValidation {
-
-    public static boolean validateUser(
-            String userIdText,
-            String username,
-            String password,
-            String fullname,
-            String email,
-            String role
-    ) {
-       
-        if (userIdText == null || userIdText.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "User ID cannot be empty.");
-            return false;
-        }
-        try {
-            int userId = Integer.parseInt(userIdText.trim());
-            if (userId <= 0) {
-                JOptionPane.showMessageDialog(null, "User ID must be greater than 0.");
-                return false;
-            }
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "User ID must be a valid number.");
-            return false;
-        }
-
-        
-        if (username == null || username.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Username cannot be empty.");
-            return false;
-        }
-        
-        if (!username.matches("(?=.*[A-Za-z])[A-Za-z0-9._-]+")) {
-            JOptionPane.showMessageDialog(null, "Username must contain letters and can include numbers or symbols together. Not allowed: numbers/symbols alone.");
-            return false;
-        }
-
-        
-        if (password == null || password.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Password cannot be empty.");
-            return false;
-        }
-
-        
-        if (fullname == null || fullname.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Full name cannot be empty.");
-            return false;
-        }
-        if (!fullname.matches("[A-Za-z ]+")) {
-            JOptionPane.showMessageDialog(null, "Full name can only contain letters and spaces. Numbers or symbols are not allowed.");
-            return false;
-        }
-
-        
-        if (email == null || email.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Email cannot be empty.");
-            return false;
-        }
-        if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$")) {
-            JOptionPane.showMessageDialog(null, "Please enter a valid email address (e.g., user@example.com).");
-            return false;
-        }
-
-        
-        if (role == null || role.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Role must be selected.");
-            return false;
-        }
-
-        return true;
-    }
-}
-
-    
-    public void cleartable(){
-        DefaultTableModel model=(DefaultTableModel) table.getModel();
-        model.setRowCount(0);
-    
+        form = new CrudForm(this, table, Entity.USERS,
+                Field.key("user_id", id),
+                Field.text("username", user, Validator::username),
+                Field.password("password", pass),
+                Field.text("fullname", name, Validator::name),
+                Field.text("email", mail, Validator::email),
+                Field.choice("role", urole))
+                .rowRule((row, adding) -> keepAdministrator(row, adding))
+                .deleteRule(id -> id == 1 || id == Session.userId()
+                        ? "The main administrator and your own account cannot be deleted." : null);
+        form.start(add, update, delete, clear);
     }
 
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
+    /** Otherwise the last administrator could lock everyone out of this screen. */
+    private static String keepAdministrator(java.util.Map<String, Object> row, boolean adding) {
+        Object id = row.get("user_id");
+        boolean isProtected = !adding && (Integer.valueOf(1).equals(id) || Integer.valueOf(Session.userId()).equals(id));
+        return isProtected && !"admin".equals(row.get("role"))
+                ? "The main administrator and your own account must keep the admin role." : null;
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -264,7 +48,7 @@ public class UserValidation {
         user = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
-        pass = new javax.swing.JTextField();
+        pass = new javax.swing.JPasswordField();
         jLabel10 = new javax.swing.JLabel();
         name = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
@@ -436,7 +220,7 @@ public class UserValidation {
         jScrollPane1.setViewportView(table);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("User Manage");
+        jLabel2.setText("User Management");
 
         jPanel3.setBackground(new java.awt.Color(120, 0, 0));
 
@@ -532,108 +316,23 @@ public class UserValidation {
     }//GEN-LAST:event_jLabel1MouseClicked
 
     private void tableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableMouseClicked
-        // TODO add your handling code here:
-        int rowNO=table.getSelectedRow();
-        TableModel model=table.getModel();
-        
-        id.setText(model.getValueAt(rowNO, 0).toString());
-        user.setText(model.getValueAt(rowNO, 1).toString());
-        pass.setText(model.getValueAt(rowNO, 2).toString());
-        name.setText(model.getValueAt(rowNO, 3).toString());
-        mail.setText(model.getValueAt(rowNO, 4).toString());
-        String Role = model.getValueAt(rowNO, 5).toString().trim();
-        urole.setSelectedItem(Role);
-
-        
-        
+        form.rowClicked();
     }//GEN-LAST:event_tableMouseClicked
 
     private void addActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addActionPerformed
-        // TODO add your handling code here:
-                                                
-    boolean valid = UserValidation.validateUser(
-        id.getText(),
-        user.getText(),
-        pass.getText(),
-        name.getText(),
-        mail.getText(),
-        (String) urole.getSelectedItem()
-    );
-
-    if (valid) {
-        JOptionPane.showMessageDialog(this, "✅ User record validated successfully!");
-        
-    
-
-
-        if(adduser()==true){
-            JOptionPane.showMessageDialog(this, "The User Added Successfully");
-            cleartable();
-            setuserToTable();
-            
-             
-        
-        
-        }
-        else{
-            JOptionPane.showMessageDialog(this, "The User Addition Failed");
-        }
-    }
+        form.add();
     }//GEN-LAST:event_addActionPerformed
 
     private void updateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateActionPerformed
-        // TODO add your handling code here
-        boolean valid = UserValidation.validateUser(
-        id.getText(),
-        user.getText(),
-        pass.getText(),
-        name.getText(),
-        mail.getText(),
-        (String) urole.getSelectedItem()
-    );
-
-    if (valid) {
-        JOptionPane.showMessageDialog(this, "✅ User record validated successfully!");
-        
-        if(upuser()==true){
-            JOptionPane.showMessageDialog(this, "Updation Successfully");
-            cleartable();
-            setuserToTable();
-        }
-        else{
-            JOptionPane.showMessageDialog(this, "Updation Failed");
-        }
+        form.update();
     }//GEN-LAST:event_updateActionPerformed
-    }
+
     private void deleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteActionPerformed
-    int currentUserId = Integer.parseInt(id.getText());
-    if (currentUserId == 1) {
-        JOptionPane.showMessageDialog(this, "Cannot delete this user!");
-        return;
-    }
-
-    int confirm = JOptionPane.showConfirmDialog(this, "Are You sure You Want To Delete This Record?");
-    if (confirm != JOptionPane.YES_OPTION) return;
-
-    if (dele()) {
-        JOptionPane.showMessageDialog(this, "The User Deleted Successfully");
-        cleartable();
-        setuserToTable();
-    } else {
-        JOptionPane.showMessageDialog(this, "Deletion Failed");
-    }
-
+        form.delete();
     }//GEN-LAST:event_deleteActionPerformed
 
     private void clearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearActionPerformed
-        // TODO add your handling code here:
-        id.setText("");
-        user.setText("");
-        pass.setText("");
-        name.setText("");
-        mail.setText("");
-        urole.setSelectedItem("<-Select Your Role->");
-       
+        form.clear();
     }//GEN-LAST:event_clearActionPerformed
 
     private void jLabel8MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel8MouseClicked
@@ -676,16 +375,6 @@ public class UserValidation {
         jLabel1.setForeground(Color.white);
     }//GEN-LAST:event_jLabel1MouseExited
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new user().setVisible(true);            }
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton add;
@@ -709,7 +398,7 @@ public class UserValidation {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField mail;
     private javax.swing.JTextField name;
-    private javax.swing.JTextField pass;
+    private javax.swing.JPasswordField pass;
     private rojerusan.RSTableMetro table;
     private javax.swing.JButton update;
     private javax.swing.JComboBox<String> urole;

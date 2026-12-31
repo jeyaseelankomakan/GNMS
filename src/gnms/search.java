@@ -154,7 +154,7 @@ public class search extends javax.swing.JFrame {
 
         jLabel2.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Searching Page");
+        jLabel2.setText("Citizen Records");
         jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 0, 200, 50));
 
         id.addActionListener(new java.awt.event.ActionListener() {

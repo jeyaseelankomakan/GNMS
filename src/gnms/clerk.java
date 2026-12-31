@@ -23,9 +23,9 @@ public class clerk extends javax.swing.JFrame {
                 Field.text("clerk_name", nam, Validator::name),
                 Field.integer("user_id", use),
                 Field.integer("assigned_gn_id", ass).optional(),
-                Field.createdBy("created_by", by),
-                Field.createdDate("created_date", byd));
-        form.start(update, delete);
+                Field.createdBy("created_by"),
+                Field.createdDate("created_date"));
+        form.start(add, update, delete, clear);
     }
 
     @SuppressWarnings("unchecked")
@@ -41,10 +41,6 @@ public class clerk extends javax.swing.JFrame {
         delete = new javax.swing.JButton();
         clear = new javax.swing.JButton();
         jLabel7 = new javax.swing.JLabel();
-        jLabel18 = new javax.swing.JLabel();
-        by = new javax.swing.JTextField();
-        jLabel19 = new javax.swing.JLabel();
-        byd = new com.toedter.calendar.JDateChooser();
         use = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
@@ -147,24 +143,6 @@ public class clerk extends javax.swing.JFrame {
         jLabel7.setText("User ID");
         jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 130, 100, 20));
 
-        jLabel18.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel18.setText("Created By");
-        jPanel2.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 190, 90, 20));
-
-        by.setPreferredSize(new java.awt.Dimension(64, 26));
-        by.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                byActionPerformed(evt);
-            }
-        });
-        jPanel2.add(by, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 170, 30));
-
-        jLabel19.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel19.setText("Created Date");
-        jPanel2.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 190, 120, 20));
-
-        jPanel2.add(byd, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 210, 170, 30));
-
         use.setPreferredSize(new java.awt.Dimension(64, 26));
         jPanel2.add(use, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 150, 170, 30));
 
@@ -214,7 +192,7 @@ public class clerk extends javax.swing.JFrame {
         jScrollPane1.setViewportView(table);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Clerk Manage");
+        jLabel2.setText("Clerk Management");
 
         jPanel3.setBackground(new java.awt.Color(120, 0, 0));
 
@@ -351,10 +329,6 @@ public class clerk extends javax.swing.JFrame {
         form.clear();
     }//GEN-LAST:event_clearActionPerformed
 
-    private void byActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_byActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_byActionPerformed
-
     private void assActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_assActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_assActionPerformed
@@ -403,15 +377,11 @@ public class clerk extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton add;
     private javax.swing.JTextField ass;
-    private javax.swing.JTextField by;
-    private com.toedter.calendar.JDateChooser byd;
     private javax.swing.JButton clear;
     private javax.swing.JButton delete;
     private javax.swing.JTextField id;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel23;

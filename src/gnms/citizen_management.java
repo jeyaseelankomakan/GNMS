@@ -142,7 +142,7 @@ public class citizen_management extends javax.swing.JFrame {
                 jLabel13MouseExited(evt);
             }
         });
-        getContentPane().add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 0, -1, -1));
+        getContentPane().add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(768, 0, 27, -1));
 
         jLabel12.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 36)); // NOI18N
         jLabel12.setText("-");
@@ -157,7 +157,7 @@ public class citizen_management extends javax.swing.JFrame {
                 jLabel12MouseExited(evt);
             }
         });
-        getContentPane().add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 0, -1, 30));
+        getContentPane().add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 0, -1, 30));
 
         pack();
         setLocationRelativeTo(null);

@@ -29,7 +29,7 @@ public class Ceritificates extends javax.swing.JFrame {
                 Field.date("validity_period", date2, date -> null).optional(),
                 Field.choice("status", sta))
                 .rowRule(Validator::certificate);
-        form.start(update, delete);
+        form.start(add, update, delete, clear);
     }
 
     private void initCustomComponents() {
@@ -248,7 +248,7 @@ public class Ceritificates extends javax.swing.JFrame {
         jPanel14.setPreferredSize(new java.awt.Dimension(100, 443));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Certificate Manage");
+        jLabel2.setText("Certificate Management");
 
         jPanel3.setBackground(new java.awt.Color(120, 0, 0));
 

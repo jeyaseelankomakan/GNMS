@@ -29,10 +29,10 @@ public class community extends javax.swing.JFrame {
                 Field.text("description", des, Validator::text).optional(),
                 Field.text("outcomes", out, Validator::text).optional(),
                 Field.choice("status", sta),
-                Field.createdBy("created_by", by),
-                Field.createdDate("created_date", byd))
+                Field.createdBy("created_by"),
+                Field.createdDate("created_date"))
                 .rowRule(Validator::community);
-        form.start(update, delete);
+        form.start(add, update, delete, clear);
     }
 
     @SuppressWarnings("unchecked")
@@ -55,7 +55,6 @@ public class community extends javax.swing.JFrame {
         type = new javax.swing.JComboBox<>();
         act = new com.toedter.calendar.JDateChooser();
         out = new javax.swing.JTextField();
-        jLabel19 = new javax.swing.JLabel();
         id = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         org = new javax.swing.JTextField();
@@ -65,9 +64,6 @@ public class community extends javax.swing.JFrame {
         jLabel17 = new javax.swing.JLabel();
         jLabel22 = new javax.swing.JLabel();
         sta = new javax.swing.JComboBox<>();
-        byd = new com.toedter.calendar.JDateChooser();
-        by = new javax.swing.JTextField();
-        jLabel23 = new javax.swing.JLabel();
         name = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
         jPanel14 = new javax.swing.JPanel();
@@ -202,9 +198,6 @@ public class community extends javax.swing.JFrame {
         });
         jPanel2.add(out, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 320, 170, 30));
 
-        jLabel19.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel19.setText("Created By");
-        jPanel2.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 360, 170, 20));
 
         id.setPreferredSize(new java.awt.Dimension(64, 26));
         jPanel2.add(id, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 170, 30));
@@ -245,20 +238,6 @@ public class community extends javax.swing.JFrame {
             }
         });
         jPanel2.add(sta, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 320, 170, 30));
-
-        jPanel2.add(byd, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 380, 170, 30));
-
-        by.setPreferredSize(new java.awt.Dimension(64, 26));
-        by.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                byActionPerformed(evt);
-            }
-        });
-        jPanel2.add(by, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 380, 170, 30));
-
-        jLabel23.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel23.setText("Created Date");
-        jPanel2.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 360, 170, 20));
 
         name.setPreferredSize(new java.awt.Dimension(64, 26));
         jPanel2.add(name, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 80, 170, 30));
@@ -446,10 +425,6 @@ public class community extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_staActionPerformed
 
-    private void byActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_byActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_byActionPerformed
-
     private void locActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_locActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_locActionPerformed
@@ -498,8 +473,6 @@ public class community extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private com.toedter.calendar.JDateChooser act;
     private javax.swing.JButton add;
-    private javax.swing.JTextField by;
-    private com.toedter.calendar.JDateChooser byd;
     private javax.swing.JButton clear;
     private javax.swing.JButton delete;
     private javax.swing.JTextField des;
@@ -513,10 +486,8 @@ public class community extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;

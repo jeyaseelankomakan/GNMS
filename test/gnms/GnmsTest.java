@@ -153,7 +153,7 @@ public class GnmsTest {
         check("GN created_by is the signed-in user", value("SELECT created_by FROM gn").equals("1"));
         check("GN user_id is the typed one", value("SELECT user_id FROM gn").equals("2"));
         select(gn, 0);
-        check("GN row click keeps both fields apart", text(gn, "by").equals("1") && text(gn, "uid").equals("2"));
+        check("GN row click shows the assigned user", text(gn, "uid").equals("2"));
         clerk clerks = new clerk();
         fill(clerks, "nam", "Old Clerk", "use", "3", "ass", "1");
         ok("add clerk", form(clerks).insertRecord());

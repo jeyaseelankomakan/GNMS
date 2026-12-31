@@ -25,6 +25,7 @@ final class Field {
 
     final Kind kind;
     final String column;
+    /** Null for audit fields, which are never typed. */
     final JComponent input;
     private final Function<String, String> textRule;
     private Function<LocalDate, String> dateRule = date -> null;
@@ -73,16 +74,14 @@ final class Field {
         return field;
     }
 
-    /** Filled from the signed-in user, never typed. */
-    static Field createdBy(String column, JTextComponent input) {
-        input.setEditable(false);
-        return new Field(Kind.CREATED_BY, column, input, null);
+    /** Filled from the signed-in user. Not on the form, only in the table. */
+    static Field createdBy(String column) {
+        return new Field(Kind.CREATED_BY, column, null, null);
     }
 
-    /** Filled with today's date, never typed. */
-    static Field createdDate(String column, JDateChooser input) {
-        input.setEnabled(false);
-        return new Field(Kind.CREATED_DATE, column, input, null);
+    /** Filled with today's date. Not on the form, only in the table. */
+    static Field createdDate(String column) {
+        return new Field(Kind.CREATED_DATE, column, null, null);
     }
 
     Field optional() {
@@ -169,6 +168,9 @@ final class Field {
 
     /** Shows a database value; null clears the input. */
     void show(Object value) {
+        if (isAudit()) {
+            return;
+        }
         switch (input) {
             case JComboBox<?> box -> selectIgnoringCase(box, value);
             case JDateChooser chooser -> chooser.setDate(toDate(value));

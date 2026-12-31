@@ -27,6 +27,7 @@ public class UITheme {
 
     public static final Color MENU_HOVER = new Color(255, 215, 130);
 
+    private static final int MENU_ICON_SIZE = 32;
     private static final Font TABLE_HEAD = uiFont(Font.BOLD, 12);
     private static final Font TABLE_ROW = uiFont(Font.PLAIN, 12);
     private static final Font TABLE_ROW_SELECTED = uiFont(Font.BOLD, 12);
@@ -283,6 +284,7 @@ public class UITheme {
                 label.setForeground(WHITE);
                 if (label.getIcon() instanceof ImageIcon icon) {
                     label.setIcon(whiten(icon));
+                    ScreenLayout.menuEntry(label);
                 }
             } else if (child instanceof Container container) {
                 styleMenu(container);
@@ -290,13 +292,14 @@ public class UITheme {
         }
     }
 
+    /** All results have the same size, so the texts next to them line up. */
     private static ImageIcon whiten(ImageIcon icon) {
-        int width = icon.getIconWidth();
-        int height = icon.getIconHeight();
+        int width = MENU_ICON_SIZE;
+        int height = MENU_ICON_SIZE;
         java.awt.image.BufferedImage image = new java.awt.image.BufferedImage(
                 width, height, java.awt.image.BufferedImage.TYPE_INT_ARGB);
         Graphics2D g = image.createGraphics();
-        g.drawImage(icon.getImage(), 0, 0, null);
+        g.drawImage(icon.getImage(), (width - icon.getIconWidth()) / 2, (height - icon.getIconHeight()) / 2, null);
         g.setComposite(AlphaComposite.SrcIn);
         g.setColor(WHITE);
         g.fillRect(0, 0, width, height);

@@ -29,7 +29,7 @@ public class proprety_management extends javax.swing.JFrame {
                 Field.money("current_value", cur),
                 Field.choice("status", sta),
                 Field.text("notes", not, Validator::text).optional());
-        form.start(update, delete);
+        form.start(addsdfghjk, update, delete, clear);
     }
 
     @SuppressWarnings("unchecked")
@@ -264,7 +264,7 @@ public class proprety_management extends javax.swing.JFrame {
         jScrollPane1.setViewportView(table);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Property Manage");
+        jLabel2.setText("Property Management");
 
         jPanel3.setBackground(new java.awt.Color(120, 0, 0));
 

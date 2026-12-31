@@ -24,7 +24,7 @@ public class familymanage extends javax.swing.JFrame {
                 Field.text("address", ad, Validator::text),
                 Field.integer("total_members", mem),
                 Field.money("monthly_income", in));
-        form.start(update, delete);
+        form.start(add, update, delete, clear);
     }
 
     @SuppressWarnings("unchecked")
@@ -200,7 +200,7 @@ public class familymanage extends javax.swing.JFrame {
         jScrollPane1.setViewportView(table);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Family Manage");
+        jLabel2.setText("Family Management");
 
         jPanel3.setBackground(new java.awt.Color(120, 0, 0));
 

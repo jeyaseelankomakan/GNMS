@@ -56,11 +56,14 @@ final class CrudForm {
         return this;
     }
 
-    /** Finishes the screen: hides buttons the user may not use, applies the theme and loads the data. */
-    void start(JButton update, JButton delete) {
+    /** Finishes the screen: hides buttons the user may not use, applies theme and layout, loads the data. */
+    void start(JButton add, JButton update, JButton delete, JButton clear) {
         update.setVisible(Session.canEdit());
         delete.setVisible(Session.canEdit());
         UITheme.applyTo(owner);
+        JButton[] buttons = Session.canEdit()
+                ? new JButton[]{add, update, delete, clear} : new JButton[]{add, clear};
+        ScreenLayout.management(owner, table, fields, this::label, buttons);
         clear();
         load();
     }

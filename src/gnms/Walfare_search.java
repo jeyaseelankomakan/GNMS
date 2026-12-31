@@ -128,7 +128,7 @@ public class Walfare_search extends javax.swing.JFrame {
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Walfare Search");
+        jLabel2.setText("Welfare Search");
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 10, 337, -1));
 
         jLabel8.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 36)); // NOI18N

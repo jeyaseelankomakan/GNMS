@@ -29,6 +29,7 @@ final class SearchForm {
         entity.columns.forEach(column -> model.addElement(column.label()));
         choice.setModel(model);
         UITheme.applyTo(owner);
+        ScreenLayout.searching(owner, table, choice, input);
         showAll();
     }
 

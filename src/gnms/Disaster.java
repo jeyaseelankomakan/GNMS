@@ -28,9 +28,9 @@ public class Disaster extends javax.swing.JFrame {
                 Field.money("damage_estimate", dam).optional(),
                 Field.text("relief_provided", rel, Validator::text).optional(),
                 Field.choice("status", sta),
-                Field.createdBy("created_by", by),
-                Field.createdDate("created_date", byd));
-        form.start(update, delete);
+                Field.createdBy("created_by"),
+                Field.createdDate("created_date"));
+        form.start(add, update, delete, clear);
     }
 
     @SuppressWarnings("unchecked")
@@ -62,10 +62,6 @@ public class Disaster extends javax.swing.JFrame {
         sta = new javax.swing.JComboBox<>();
         occ = new com.toedter.calendar.JDateChooser();
         sev = new javax.swing.JComboBox<>();
-        jLabel20 = new javax.swing.JLabel();
-        byd = new com.toedter.calendar.JDateChooser();
-        jLabel19 = new javax.swing.JLabel();
-        by = new javax.swing.JTextField();
         jPanel14 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         table = new rojerusan.RSTableMetro();
@@ -241,24 +237,6 @@ public class Disaster extends javax.swing.JFrame {
         });
         jPanel2.add(sev, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 210, 170, 30));
 
-        jLabel20.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel20.setText("Created Date");
-        jPanel2.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 370, 90, 20));
-
-        jPanel2.add(byd, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 390, 170, 30));
-
-        jLabel19.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel19.setText("Created By");
-        jPanel2.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 310, 120, 20));
-
-        by.setPreferredSize(new java.awt.Dimension(64, 26));
-        by.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                byActionPerformed(evt);
-            }
-        });
-        jPanel2.add(by, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 330, 170, 30));
-
         jPanel14.setBackground(new java.awt.Color(255, 255, 255));
         jPanel14.setPreferredSize(new java.awt.Dimension(100, 443));
 
@@ -287,7 +265,7 @@ public class Disaster extends javax.swing.JFrame {
         jScrollPane1.setViewportView(table);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Disaster Manage");
+        jLabel2.setText("Disaster Management");
 
         jPanel3.setBackground(new java.awt.Color(120, 0, 0));
 
@@ -438,10 +416,6 @@ public class Disaster extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_sevActionPerformed
 
-    private void byActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_byActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_byActionPerformed
-
     private void jLabel9MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel9MouseClicked
         // TODO add your handling code here:
         System.exit(0);
@@ -486,8 +460,6 @@ public class Disaster extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton add;
     private javax.swing.JTextField aff;
-    private javax.swing.JTextField by;
-    private com.toedter.calendar.JDateChooser byd;
     private javax.swing.JButton clear;
     private javax.swing.JTextField dam;
     private javax.swing.JButton delete;
@@ -500,9 +472,7 @@ public class Disaster extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;

@@ -19,6 +19,11 @@ public class Home_Page_GN extends javax.swing.JFrame {
         initComponents();
         UITheme.applyTo(this);
         UITheme.styleMenu(jPanel2);
+        ScreenLayout.homeHeader(this, jPanel1, jLabel3, jLabel1, jLabel5);
+        ScreenLayout.absolute(jPanel14);
+        ScreenLayout.cards(20, 20, 2, jLabel19, jPanel15, jLabel27, jPanel17, jLabel21, jPanel16, jLabel24, jPanel19);
+        ScreenLayout.section(jLabel25, jScrollPane1, 320, 20, 410, 150);
+        ScreenLayout.section(jLabel26, jScrollPane2, 320, 215, 410, 150);
         loadData();
     }
 
@@ -40,9 +45,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel30 = new javax.swing.JLabel();
@@ -53,8 +56,6 @@ public class Home_Page_GN extends javax.swing.JFrame {
         jPanel4 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        jPanel5 = new javax.swing.JPanel();
-        jLabel10 = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
         jPanel7 = new javax.swing.JPanel();
@@ -110,15 +111,11 @@ public class Home_Page_GN extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(80, 0, 0));
         jPanel1.setPreferredSize(new java.awt.Dimension(965, 80));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 45)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("|");
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Grama Niladhari Management System");
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icons8_menu_48px_1.png"))); // NOI18N
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/male_user_50px.png"))); // NOI18N
 
@@ -162,10 +159,6 @@ public class Home_Page_GN extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 445, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(167, 167, 167)
                 .addComponent(jLabel1)
@@ -183,9 +176,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel1)
-                    .addComponent(jLabel4)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(jLabel3)))
                 .addContainerGap(13, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
@@ -233,7 +224,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
         });
         jPanel3.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 210, 30));
 
-        jPanel2.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 300, 220, 30));
+        jPanel2.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 285, 220, 30));
 
         jPanel4.setBackground(new java.awt.Color(70, 0, 0));
         jPanel4.setPreferredSize(new java.awt.Dimension(220, 30));
@@ -242,7 +233,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
         jLabel8.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 14)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(255, 255, 255));
         jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icons8_Exit_26px_2.png"))); // NOI18N
-        jLabel8.setText("LogOut");
+        jLabel8.setText("Log Out");
         jLabel8.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel8MouseClicked(evt);
@@ -261,18 +252,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
         jLabel7.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 14)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("Features");
-        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, -1, 20));
-
-        jPanel5.setBackground(new java.awt.Color(200, 0, 0));
-        jPanel5.setPreferredSize(new java.awt.Dimension(220, 30));
-        jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel10.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 14)); // NOI18N
-        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icons8_Library_32px.png"))); // NOI18N
-        jLabel10.setText("    GN DashBoard");
-        jPanel5.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, 180, 30));
-
-        jPanel2.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 220, 30));
+        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, -1, 20));
 
         jPanel6.setBackground(new java.awt.Color(200, 0, 0));
         jPanel6.setPreferredSize(new java.awt.Dimension(220, 30));
@@ -288,7 +268,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
 
         jLabel11.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 14)); // NOI18N
         jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/pngegg (22).png"))); // NOI18N
-        jLabel11.setText("        Note Pad");
+        jLabel11.setText("        Notepad");
         jLabel11.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel11MouseClicked(evt);
@@ -302,7 +282,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
         });
         jPanel6.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 180, 30));
 
-        jPanel2.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 360, 220, 30));
+        jPanel2.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 345, 220, 30));
 
         jPanel7.setBackground(new java.awt.Color(200, 0, 0));
         jPanel7.setPreferredSize(new java.awt.Dimension(220, 30));
@@ -332,7 +312,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
         });
         jPanel7.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 200, 30));
 
-        jPanel2.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 220, 30));
+        jPanel2.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 135, 220, 30));
 
         jPanel8.setBackground(new java.awt.Color(200, 0, 0));
         jPanel8.setPreferredSize(new java.awt.Dimension(220, 30));
@@ -362,7 +342,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
         });
         jPanel8.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 200, 30));
 
-        jPanel2.add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 180, 220, 30));
+        jPanel2.add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 165, 220, 30));
 
         jPanel9.setBackground(new java.awt.Color(200, 0, 0));
         jPanel9.setPreferredSize(new java.awt.Dimension(220, 30));
@@ -392,7 +372,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
         });
         jPanel9.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 200, 30));
 
-        jPanel2.add(jPanel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 210, 220, 30));
+        jPanel2.add(jPanel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 195, 220, 30));
 
         jPanel10.setBackground(new java.awt.Color(200, 0, 0));
         jPanel10.setPreferredSize(new java.awt.Dimension(220, 30));
@@ -422,7 +402,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
         });
         jPanel10.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 190, 30));
 
-        jPanel2.add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 240, 220, 30));
+        jPanel2.add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 225, 220, 30));
 
         jPanel11.setBackground(new java.awt.Color(200, 0, 0));
         jPanel11.setPreferredSize(new java.awt.Dimension(220, 30));
@@ -452,7 +432,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
         });
         jPanel11.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 190, 30));
 
-        jPanel2.add(jPanel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 270, 220, 30));
+        jPanel2.add(jPanel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 255, 220, 30));
 
         jPanel12.setBackground(new java.awt.Color(130, 0, 0));
         jPanel12.setPreferredSize(new java.awt.Dimension(220, 30));
@@ -492,7 +472,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
 
         jLabel22.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 14)); // NOI18N
         jLabel22.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/pngegg.png"))); // NOI18N
-        jLabel22.setText("   Citizen management");
+        jLabel22.setText("   Citizen Management");
         jLabel22.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel22MouseClicked(evt);
@@ -506,7 +486,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
         });
         jPanel20.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 190, 30));
 
-        jPanel2.add(jPanel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 90, 220, 30));
+        jPanel2.add(jPanel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 75, 220, 30));
 
         jPanel18.setBackground(new java.awt.Color(200, 0, 0));
         jPanel18.setPreferredSize(new java.awt.Dimension(220, 30));
@@ -566,7 +546,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
 
         jPanel18.add(jPanel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 330, 220, 30));
 
-        jPanel2.add(jPanel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 330, 220, 30));
+        jPanel2.add(jPanel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 315, 220, 30));
 
         jPanel22.setBackground(new java.awt.Color(200, 0, 0));
         jPanel22.setPreferredSize(new java.awt.Dimension(220, 30));
@@ -596,7 +576,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
         });
         jPanel22.add(jLabel28, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 200, 30));
 
-        jPanel2.add(jPanel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 120, 220, 30));
+        jPanel2.add(jPanel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 105, 220, 30));
 
         jPanel23.setBackground(new java.awt.Color(200, 0, 0));
         jPanel23.setPreferredSize(new java.awt.Dimension(220, 30));
@@ -626,7 +606,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
         });
         jPanel23.add(jLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 200, 30));
 
-        jPanel2.add(jPanel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 120, 220, 30));
+        jPanel2.add(jPanel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 105, 220, 30));
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 220, 443));
 
@@ -660,7 +640,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
 
         jLabel19.setBackground(new java.awt.Color(153, 0, 153));
         jLabel19.setFont(new java.awt.Font("Verdana Pro", 1, 12)); // NOI18N
-        jLabel19.setText("Number Of Citizens");
+        jLabel19.setText("Citizens");
 
         jLabel21.setBackground(new java.awt.Color(130, 0, 0));
         jLabel21.setFont(new java.awt.Font("Verdana Pro", 1, 12)); // NOI18N
@@ -718,11 +698,11 @@ public class Home_Page_GN extends javax.swing.JFrame {
 
         jLabel24.setBackground(new java.awt.Color(130, 0, 0));
         jLabel24.setFont(new java.awt.Font("Verdana Pro", 1, 12)); // NOI18N
-        jLabel24.setText("Number Of Families");
+        jLabel24.setText("Families");
 
         jLabel27.setBackground(new java.awt.Color(130, 0, 0));
         jLabel27.setFont(new java.awt.Font("Verdana Pro", 1, 12)); // NOI18N
-        jLabel27.setText("Number Of Welfare");
+        jLabel27.setText("Welfare Services");
 
         jPanel19.setBorder(javax.swing.BorderFactory.createMatteBorder(15, 0, 0, 0, new java.awt.Color(130, 0, 0)));
         jPanel19.setPreferredSize(new java.awt.Dimension(150, 170));
@@ -770,7 +750,7 @@ public class Home_Page_GN extends javax.swing.JFrame {
 
         jLabel25.setBackground(new java.awt.Color(153, 0, 153));
         jLabel25.setFont(new java.awt.Font("Verdana Pro", 1, 12)); // NOI18N
-        jLabel25.setText("Citizens Details");
+        jLabel25.setText("Citizen Details");
 
         STable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -1257,7 +1237,6 @@ public class Home_Page_GN extends javax.swing.JFrame {
     private javax.swing.JLabel cit;
     private javax.swing.JLabel iss;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
@@ -1267,7 +1246,6 @@ public class Home_Page_GN extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
@@ -1281,7 +1259,6 @@ public class Home_Page_GN extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel30;
     private javax.swing.JLabel jLabel31;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
@@ -1304,7 +1281,6 @@ public class Home_Page_GN extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel23;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;

@@ -23,7 +23,7 @@ public class voter extends javax.swing.JFrame {
                 Field.text("electoral_district", e, Validator::name),
                 Field.date("registration_date", r, date -> null),
                 Field.choice("status", s));
-        form.start(update, delete);
+        form.start(add, update, delete, clear);
     }
 
     @SuppressWarnings("unchecked")
@@ -197,7 +197,7 @@ public class voter extends javax.swing.JFrame {
         jScrollPane1.setViewportView(table);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Voter Manage");
+        jLabel2.setText("Voter Management");
 
         jPanel3.setBackground(new java.awt.Color(120, 0, 0));
 

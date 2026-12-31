@@ -127,7 +127,7 @@ public class Disaster_Search extends javax.swing.JFrame {
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Disaster search");
+        jLabel2.setText("Disaster Search");
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 10, -1, -1));
 
         jLabel8.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 36)); // NOI18N
@@ -171,7 +171,7 @@ public class Disaster_Search extends javax.swing.JFrame {
         jPanel2.add(search, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 70, 150, 30));
 
         jLabel9.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel9.setText("Enter a search value");
+        jLabel9.setText("Enter a value to search");
         jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 50, 160, 20));
 
         jPanel14.setBackground(new java.awt.Color(255, 255, 255));

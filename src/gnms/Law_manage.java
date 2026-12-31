@@ -28,7 +28,7 @@ public class Law_manage extends javax.swing.JFrame {
                 Field.integer("accused_id", acc),
                 Field.choice("status", stat))
                 .rowRule(Validator::incident);
-        form.start(update, delete);
+        form.start(add, update, delete, clear);
     }
 
     @SuppressWarnings("unchecked")
@@ -240,7 +240,7 @@ public class Law_manage extends javax.swing.JFrame {
         jScrollPane1.setViewportView(table);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Law & Order Manage");
+        jLabel2.setText("Law & Order Management");
 
         jPanel3.setBackground(new java.awt.Color(120, 0, 0));
 

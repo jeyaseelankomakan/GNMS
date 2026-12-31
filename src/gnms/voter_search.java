@@ -173,7 +173,7 @@ public class voter_search extends javax.swing.JFrame {
         jPanel2.add(search, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 70, 150, 30));
 
         jLabel9.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel9.setText("Enter The Value");
+        jLabel9.setText("Enter a value to search");
         jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 50, 100, 20));
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 970, 159));

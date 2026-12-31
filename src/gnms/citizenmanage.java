@@ -30,9 +30,9 @@ public class citizenmanage extends javax.swing.JFrame {
                 Field.choice("maritalstatus", mar),
                 Field.text("occupation", occ, Validator::name),
                 Field.integer("family_head_id", fam).optional(),
-                Field.createdBy("create_by", by),
-                Field.createdDate("create_date", byd));
-        form.start(update, delete);
+                Field.createdBy("create_by"),
+                Field.createdDate("create_date"));
+        form.start(but, update, delete, clear);
     }
 
     @SuppressWarnings("unchecked")
@@ -68,10 +68,6 @@ public class citizenmanage extends javax.swing.JFrame {
         jLabel19 = new javax.swing.JLabel();
         fam = new javax.swing.JTextField();
         cal = new com.toedter.calendar.JDateChooser();
-        jLabel20 = new javax.swing.JLabel();
-        by = new javax.swing.JTextField();
-        byd = new com.toedter.calendar.JDateChooser();
-        jLabel21 = new javax.swing.JLabel();
         jPanel14 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         table = new rojerusan.RSTableMetro();
@@ -248,24 +244,6 @@ public class citizenmanage extends javax.swing.JFrame {
 
         jPanel2.add(cal, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, 170, 30));
 
-        jLabel20.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel20.setText("Created By");
-        jPanel2.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 350, 120, 20));
-
-        by.setPreferredSize(new java.awt.Dimension(64, 26));
-        by.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                byActionPerformed(evt);
-            }
-        });
-        jPanel2.add(by, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 370, 170, 30));
-
-        jPanel2.add(byd, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 420, 170, 30));
-
-        jLabel21.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel21.setText("Created Date");
-        jPanel2.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 400, 90, 20));
-
         jPanel14.setBackground(new java.awt.Color(255, 255, 255));
         jPanel14.setPreferredSize(new java.awt.Dimension(100, 443));
 
@@ -297,7 +275,7 @@ public class citizenmanage extends javax.swing.JFrame {
         }
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Citizen Manage");
+        jLabel2.setText("Citizen Management");
 
         jPanel3.setBackground(new java.awt.Color(120, 0, 0));
 
@@ -442,10 +420,6 @@ public class citizenmanage extends javax.swing.JFrame {
         form.clear();
     }//GEN-LAST:event_clearActionPerformed
 
-    private void byActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_byActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_byActionPerformed
-
     private void jLabel22MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel22MouseClicked
         // TODO add your handling code here:
         System.exit(0);
@@ -490,8 +464,6 @@ public class citizenmanage extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField ad;
     private javax.swing.JButton but;
-    private javax.swing.JTextField by;
-    private com.toedter.calendar.JDateChooser byd;
     private com.toedter.calendar.JDateChooser cal;
     private javax.swing.JButton clear;
     private javax.swing.JButton delete;
@@ -509,8 +481,6 @@ public class citizenmanage extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel20;
-    private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel5;

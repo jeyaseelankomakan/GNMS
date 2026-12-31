@@ -19,6 +19,12 @@ public class Home_Page_Admin extends javax.swing.JFrame {
         initComponents();
         UITheme.applyTo(this);
         UITheme.styleMenu(jPanel2);
+        ScreenLayout.homeHeader(this, jPanel1, jLabel3, jLabel1, jLabel5);
+        ScreenLayout.absolute(jPanel14);
+        jLabel9.setBounds(365, 20, 50, 20);
+        time.setBounds(415, 20, 120, 20);
+        jCalendar1.setBounds(365, 45, 365, 345);
+        ScreenLayout.cards(35, 20, 2, jLabel19, jPanel15, jLabel20, jPanel16, jLabel21, jPanel17);
         Dashboard.startClock(this, time);
         loadData();
     }
@@ -38,9 +44,7 @@ public class Home_Page_Admin extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
@@ -83,15 +87,11 @@ public class Home_Page_Admin extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(80, 0, 0));
         jPanel1.setPreferredSize(new java.awt.Dimension(965, 80));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 45)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("|");
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Grama Niladhari Management System");
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icons8_menu_48px_1.png"))); // NOI18N
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/male_user_50px.png"))); // NOI18N
 
@@ -135,10 +135,6 @@ public class Home_Page_Admin extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 445, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(167, 167, 167)
                 .addComponent(jLabel1)
@@ -156,9 +152,7 @@ public class Home_Page_Admin extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel1)
-                    .addComponent(jLabel4)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(jLabel3)))
                 .addContainerGap(13, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
@@ -185,7 +179,7 @@ public class Home_Page_Admin extends javax.swing.JFrame {
         jLabel8.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 14)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(255, 255, 255));
         jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icons8_Exit_26px_2.png"))); // NOI18N
-        jLabel8.setText("LogOut");
+        jLabel8.setText("Log Out");
         jLabel8.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel8MouseClicked(evt);
@@ -224,7 +218,7 @@ public class Home_Page_Admin extends javax.swing.JFrame {
         jLabel11.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 14)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(255, 255, 255));
         jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/add_user_group_woman_man_24px.png"))); // NOI18N
-        jLabel11.setText("   Clerk management");
+        jLabel11.setText("   Clerk Management");
         jLabel11.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel11MouseClicked(evt);
@@ -279,7 +273,7 @@ public class Home_Page_Admin extends javax.swing.JFrame {
         jLabel13.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 14)); // NOI18N
         jLabel13.setForeground(new java.awt.Color(255, 255, 255));
         jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/pngegg.png"))); // NOI18N
-        jLabel13.setText("   User management");
+        jLabel13.setText("   User Management");
         jLabel13.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel13MouseClicked(evt);
@@ -313,7 +307,7 @@ public class Home_Page_Admin extends javax.swing.JFrame {
         jLabel12.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 14)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(255, 255, 255));
         jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/add_user_group_woman_man_24px.png"))); // NOI18N
-        jLabel12.setText("   GN management");
+        jLabel12.setText("   GN Management");
         jLabel12.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel12MouseClicked(evt);
@@ -336,7 +330,7 @@ public class Home_Page_Admin extends javax.swing.JFrame {
 
         jLabel19.setBackground(new java.awt.Color(153, 0, 153));
         jLabel19.setFont(new java.awt.Font("Verdana Pro", 1, 12)); // NOI18N
-        jLabel19.setText("Number Of Users");
+        jLabel19.setText("Users");
 
         jPanel15.setBorder(javax.swing.BorderFactory.createMatteBorder(15, 0, 0, 0, new java.awt.Color(80, 0, 0)));
         jPanel15.setPreferredSize(new java.awt.Dimension(150, 170));
@@ -375,7 +369,7 @@ public class Home_Page_Admin extends javax.swing.JFrame {
 
         jLabel20.setBackground(new java.awt.Color(153, 0, 153));
         jLabel20.setFont(new java.awt.Font("Verdana Pro", 1, 12)); // NOI18N
-        jLabel20.setText("Number Of GN");
+        jLabel20.setText("GN Officers");
 
         jPanel16.setBorder(javax.swing.BorderFactory.createMatteBorder(15, 0, 0, 0, new java.awt.Color(80, 0, 0)));
         jPanel16.setPreferredSize(new java.awt.Dimension(150, 170));
@@ -429,7 +423,7 @@ public class Home_Page_Admin extends javax.swing.JFrame {
 
         jLabel21.setBackground(new java.awt.Color(153, 0, 153));
         jLabel21.setFont(new java.awt.Font("Verdana Pro", 1, 12)); // NOI18N
-        jLabel21.setText("Number Of Clerk");
+        jLabel21.setText("Clerks");
 
         javax.swing.GroupLayout jPanel14Layout = new javax.swing.GroupLayout(jPanel14);
         jPanel14.setLayout(jPanel14Layout);
@@ -658,11 +652,9 @@ public class Home_Page_Admin extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;

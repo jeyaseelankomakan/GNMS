@@ -23,10 +23,10 @@ public class GN extends javax.swing.JFrame {
                 Field.text("gn_code", code, Validator::code),
                 Field.text("gn_name", name, Validator::name),
                 Field.text("district", dist, Validator::name).optional(),
-                Field.createdBy("created_by", by),
-                Field.createdDate("created_date", byd),
+                Field.createdBy("created_by"),
+                Field.createdDate("created_date"),
                 Field.integer("user_id", uid));
-        form.start(update, delete);
+        form.start(add, update, delete, clear);
     }
 
     @SuppressWarnings("unchecked")
@@ -44,16 +44,12 @@ public class GN extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         jLabel18 = new javax.swing.JLabel();
         uid = new javax.swing.JTextField();
-        jLabel19 = new javax.swing.JLabel();
-        byd = new com.toedter.calendar.JDateChooser();
         code = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
         id = new javax.swing.JTextField();
         dist = new javax.swing.JTextField();
-        by = new javax.swing.JTextField();
-        jLabel20 = new javax.swing.JLabel();
         jPanel14 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         table = new rojerusan.RSTableMetro();
@@ -162,12 +158,6 @@ public class GN extends javax.swing.JFrame {
         });
         jPanel2.add(uid, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 310, 170, 30));
 
-        jLabel19.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel19.setText("Created Date");
-        jPanel2.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 230, 120, 20));
-
-        jPanel2.add(byd, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 250, 170, 30));
-
         code.setPreferredSize(new java.awt.Dimension(64, 26));
         jPanel2.add(code, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 130, 170, 30));
 
@@ -188,18 +178,6 @@ public class GN extends javax.swing.JFrame {
 
         dist.setPreferredSize(new java.awt.Dimension(64, 26));
         jPanel2.add(dist, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 190, 170, 30));
-
-        by.setPreferredSize(new java.awt.Dimension(64, 26));
-        by.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                byActionPerformed(evt);
-            }
-        });
-        jPanel2.add(by, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 250, 170, 30));
-
-        jLabel20.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel20.setText("Created By");
-        jPanel2.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 230, 90, 20));
 
         jPanel14.setBackground(new java.awt.Color(255, 255, 255));
         jPanel14.setPreferredSize(new java.awt.Dimension(100, 443));
@@ -234,7 +212,7 @@ public class GN extends javax.swing.JFrame {
         jScrollPane1.setViewportView(table);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("GN Manage");
+        jLabel2.setText("GN Management");
 
         jPanel3.setBackground(new java.awt.Color(120, 0, 0));
 
@@ -379,10 +357,6 @@ public class GN extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_nameActionPerformed
 
-    private void byActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_byActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_byActionPerformed
-
     private void jLabel10MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel10MouseClicked
         // TODO add your handling code here:
         this.setState(Ceritificates.ICONIFIED);
@@ -430,8 +404,6 @@ public class GN extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton add;
-    private javax.swing.JTextField by;
-    private com.toedter.calendar.JDateChooser byd;
     private javax.swing.JButton clear;
     private javax.swing.JTextField code;
     private javax.swing.JButton delete;
@@ -442,9 +414,7 @@ public class GN extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;

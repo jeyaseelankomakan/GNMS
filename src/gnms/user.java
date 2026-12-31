@@ -27,7 +27,7 @@ public class user extends javax.swing.JFrame {
                 .rowRule((row, adding) -> keepAdministrator(row, adding))
                 .deleteRule(id -> id == 1 || id == Session.userId()
                         ? "The main administrator and your own account cannot be deleted." : null);
-        form.start(update, delete);
+        form.start(add, update, delete, clear);
     }
 
     /** Otherwise the last administrator could lock everyone out of this screen. */
@@ -220,7 +220,7 @@ public class user extends javax.swing.JFrame {
         jScrollPane1.setViewportView(table);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("User Manage");
+        jLabel2.setText("User Management");
 
         jPanel3.setBackground(new java.awt.Color(120, 0, 0));
 

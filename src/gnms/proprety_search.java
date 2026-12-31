@@ -111,7 +111,7 @@ public class proprety_search extends javax.swing.JFrame {
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Property search");
+        jLabel2.setText("Property Search");
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 0, -1, -1));
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));

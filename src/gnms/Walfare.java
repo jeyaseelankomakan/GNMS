@@ -28,7 +28,7 @@ public class Walfare extends javax.swing.JFrame {
                 Field.choice("status", sta),
                 Field.text("notes", note, Validator::text).optional())
                 .rowRule(Validator::welfare);
-        form.start(update, delete);
+        form.start(add, update, delete, clear);
     }
 
     @SuppressWarnings("unchecked")
@@ -245,7 +245,7 @@ public class Walfare extends javax.swing.JFrame {
         }
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Walfare Services");
+        jLabel2.setText("Welfare Management");
 
         jPanel3.setBackground(new java.awt.Color(120, 0, 0));
 
